@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Icono Studio Barber: cortes, barba y diseño de cabello. Reserva tu cita en línea."
+    />
+    <title>Icono Studio Barber</title>
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ============ ENCABEZADO Y MENÚ ============ -->
+    <header class="header">
+      <a href="#inicio" class="logo" aria-label="Icono Studio Barber">
+        <span class="logo-mark">I</span>cono <em>Studio Barber</em>
+      </a>
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#citas">Citas</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#citas" class="btn btn-sm">Reservar cita</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ INICIO ============ -->
+      <section class="hero page" id="inicio">
+        <div class="hero-text">
+          <h1>Tu mejor versión empieza en la silla.</h1>
+          <p>
+            Cortes precisos, barba perfilada y atención uno a uno. Reserva en
+            línea y llega solo a sentarte.
+          </p>
+          <div class="hero-btns">
+            <a href="#citas" class="btn">Reservar cita</a>
+            <a href="#galeria" class="btn btn-ghost">Ver cortes</a>
+          </div>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Tijeras de barbería">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <circle
+              cx="200"
+              cy="200"
+              r="170"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              opacity=".35"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="130"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"
+              opacity=".2"
+            />
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="7"
+              stroke-linecap="round"
+            >
+              <path d="M120 300 L270 100" />
+              <path d="M280 300 L130 100" />
+              <circle cx="105" cy="322" r="24" />
+              <circle cx="295" cy="322" r="24" />
+            </g>
+            <rect
+              x="170"
+              y="60"
+              width="60"
+              height="14"
+              rx="7"
+              fill="currentColor"
+              opacity=".8"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ============ SERVICIOS ============ -->
+      <section class="section reveal page" id="servicios">
+        <div class="section-head">
+          <h2>Servicios</h2>
+          <p>Cada servicio incluye lavado, toalla caliente y acabado.</p>
+        </div>
+        <!-- Las tarjetas se generan desde script.js (lista SERVICES) -->
+        <div class="cards" id="servicesGrid"></div>
+      </section>
+
+      <!-- ============ GALERÍA ============ -->
+      <section class="section section-alt reveal page" id="galeria">
+        <div class="section-head">
+          <h2>Galería de cortes</h2>
+          <p>Toca una imagen para verla en grande.</p>
+        </div>
+        <!-- Las fotos se generan desde script.js (lista GALLERY) -->
+        <div class="gallery" id="galleryGrid"></div>
+      </section>
+
+      <!-- ============ CITAS ============ -->
+      <section class="section reveal page" id="citas">
+        <div class="section-head">
+          <h2>Reserva tu cita</h2>
+          <p>Elige fecha y hora. Los horarios ocupados se bloquean solos.</p>
+        </div>
+
+        <div class="booking">
+          <form id="bookingForm" novalidate>
+            <label
+              >Nombre completo
+              <input
+                type="text"
+                id="name"
+                maxlength="60"
+                autocomplete="name"
+                required
+              />
+            </label>
+
+            <label
+              >Teléfono
+              <input
+                type="tel"
+                id="phone"
+                maxlength="15"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="10 dígitos"
+                required
+              />
+            </label>
+
+            <label
+              >Servicio
+              <select id="service" required></select>
+            </label>
+
+            <div class="row3">
+              <label
+                >Mes
+                <select id="month" required></select
+              ></label>
+              <label
+                >Día
+                <select id="day" required></select
+              ></label>
+              <label
+                >Año
+                <select id="year" required></select
+              ></label>
+            </div>
+
+            <fieldset>
+              <legend>Hora</legend>
+              <div class="slots" id="slots"></div>
+              <div class="legend">
+                <span class="dot dot-free"></span>Disponible
+                <span class="dot dot-busy"></span>Ocupado
+                <span class="dot dot-selected"></span>Elegido
+              </div>
+            </fieldset>
+
+            <p class="msg" id="formMsg" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn">Confirmar cita</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ REGISTRO DE CITAS ============ -->
+      <section class="section section-alt reveal page" id="registro">
+        <div class="section-head">
+          <h2>Registro de citas</h2>
+          <p>Citas guardadas en este navegador.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Teléfono</th>
+                <th>Servicio</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="apptBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ NOSOTROS ============ -->
+      <section class="section reveal page" id="nosotros">
+        <div class="about">
+          <div>
+            <h2>Nosotros</h2>
+            <p>
+              Icono Studio Barber nace para quienes cuidan su imagen. Combinamos
+              técnica clásica con tendencias actuales para que cada corte tenga
+              personalidad.
+            </p>
+            <p>
+              Trabajamos con cita para dedicarte el tiempo que mereces:
+              escuchamos lo que buscas, te asesoramos según tu rostro y tu
+              estilo, y cuidamos cada detalle.
+            </p>
+          </div>
+
+          <ul class="values">
+            <li>
+              <strong>Profesionalismo</strong> Barberos con formación y técnica
+              constante.
+            </li>
+            <li>
+              <strong>Calidad</strong> Productos y herramientas de primer nivel.
+            </li>
+            <li><strong>Estilo</strong> De fade limpio a diseños a navaja.</li>
+            <li>
+              <strong>Atención personalizada</strong> Un servicio pensado para
+              ti.
+            </li>
+            <li>
+              <strong>Experiencia moderna</strong> Reserva en línea y sin
+              esperas.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ CONTACTO ============ -->
+      <section class="section section-alt reveal page" id="contacto">
+        <div class="section-head">
+          <h2>Contacto</h2>
+        </div>
+
+        <!-- Cambia aquí tus datos reales -->
+        <div class="contact">
+          <div>
+            <h3>Teléfono</h3>
+            <p><a href="tel:+520000000000">+52 000 000 0000</a></p>
+          </div>
+          <div>
+            <h3>WhatsApp</h3>
+            <p>
+              <a
+                href="https://wa.me/520000000000"
+                target="_blank"
+                rel="noopener noreferrer"
+                >+52 000 000 0000</a
+              >
+            </p>
+          </div>
+          <div>
+            <h3>Dirección</h3>
+            <p>Calle Ejemplo 123, Col. Centro, Cuautitlán Izcalli</p>
+          </div>
+          <div>
+            <h3>Horarios</h3>
+            <p>Lun a Sáb: 10:00 AM – 8:00 PM<br />Dom: cerrado</p>
+          </div>
+          <div>
+            <h3>Redes sociales</h3>
+            <p>
+              <a href="#" rel="noopener noreferrer">Instagram</a> ·
+              <a href="#" rel="noopener noreferrer">Facebook</a> ·
+              <a href="#" rel="noopener noreferrer">TikTok</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ PIE DE PÁGINA ============ -->
+    <footer class="footer">
+      © <span id="year-footer"></span> Icono Studio Barber. Todos los derechos
+      reservados.
+    </footer>
+
+    <!-- ============ BOTÓN FLOTANTE DE WHATSAPP ============ -->
+    <a
+      class="wa-float"
+      href="https://wa.me/520000000000"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="28"
+        height="28"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.4.6.7-2.3-.3-.4A8 8 0 0 1 12 4z"
+        />
+      </svg>
+    </a>
+
+    <!-- ============ KAISER (mini mascota: dálmata geométrico) ============ -->
+    <div class="kaiser" id="kaiser" data-face="right">
+      <!-- Globo de texto -->
+      <div
+        class="k-bubble"
+        id="kBubble"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <p id="kText"></p>
+        <button type="button" class="k-action" id="kAction" hidden></button>
+      </div>
+
+      <!-- Dálmata: toca para escuchar un consejo, arrástralo para moverlo -->
+      <button
+        type="button"
+        class="k-body"
+        id="kBody"
+        aria-label="Kaiser, el dálmata de la barbería. Toca para escuchar un consejo o arrástralo"
+      >
+        <span class="k-flip">
+          <svg
+            viewBox="0 0 120 86"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <clipPath id="kHeadClip">
+                <rect x="70" y="14" width="34" height="30" rx="13" />
+              </clipPath>
+            </defs>
+
+            <!-- Cola (se mueve) -->
+            <g class="k-tail">
+              <path
+                d="M16 40 L5 26"
+                stroke="#f3f3f1"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <circle cx="5" cy="26" r="3.2" fill="#0c0c0d" />
+            </g>
+
+            <!-- Patas lejanas (más oscuras para dar profundidad) -->
+            <rect
+              class="k-leg leg-b"
+              x="20"
+              y="58"
+              width="8"
+              height="24"
+              rx="3.5"
+              fill="#cfcac0"
+            />
+            <rect
+              class="k-leg leg-a"
+              x="60"
+              y="58"
+              width="8"
+              height="24"
+              rx="3.5"
+              fill="#cfcac0"
+            />
+
+            <!-- Cuerpo y manchas -->
+            <rect x="14" y="34" width="64" height="30" rx="14" fill="#f3f3f1" />
+            <circle cx="26" cy="43" r="5" fill="#0c0c0d" />
+            <circle cx="37" cy="54" r="5.5" fill="#0c0c0d" />
+            <circle cx="69" cy="48" r="4" fill="#0c0c0d" />
+            <circle cx="22" cy="57" r="3" fill="#0c0c0d" />
+
+            <!-- Patas cercanas -->
+            <rect
+              class="k-leg leg-a"
+              x="28"
+              y="58"
+              width="8"
+              height="24"
+              rx="3.5"
+              fill="#f3f3f1"
+            />
+            <rect
+              class="k-leg leg-b"
+              x="68"
+              y="58"
+              width="8"
+              height="24"
+              rx="3.5"
+              fill="#f3f3f1"
+            />
+            <circle cx="72" cy="70" r="2.2" fill="#0c0c0d" />
+
+            <!-- Tirantes -->
+            <path d="M48.6 34 V63" stroke="#0c0c0d" stroke-width="3.2" />
+            <path d="M58.6 34 V63" stroke="#0c0c0d" stroke-width="3.2" />
+            <rect
+              x="45.6"
+              y="59"
+              width="6"
+              height="3.5"
+              rx="1"
+              fill="#d8d3c7"
+            />
+            <rect
+              x="55.6"
+              y="59"
+              width="6"
+              height="3.5"
+              rx="1"
+              fill="#d8d3c7"
+            />
+
+            <!-- Cabeza y hocico -->
+            <rect x="70" y="14" width="34" height="30" rx="13" fill="#f3f3f1" />
+            <rect
+              x="96"
+              y="25"
+              width="22"
+              height="17"
+              rx="8.5"
+              fill="#f3f3f1"
+            />
+
+            <!-- Taper fade: degradado escalonado que se adelgaza hacia abajo -->
+            <g clip-path="url(#kHeadClip)">
+              <rect x="68" y="12" width="26" height="8" fill="#1b1b1d" />
+              <rect x="68" y="20" width="26" height="4" fill="#55555a" />
+              <rect x="68" y="24" width="22" height="4" fill="#8e8e94" />
+              <rect x="68" y="28" width="18" height="4" fill="#c4c4c9" />
+            </g>
+
+            <!-- Oreja, mancha, ojo, nariz y boca -->
+            <path d="M80 24 Q72 27 74 38 Q81 40 85 32 Z" fill="#1b1b1d" />
+            <circle cx="98" cy="19" r="3.2" fill="#0c0c0d" />
+            <g class="k-eye">
+              <circle cx="96" cy="27" r="2.8" fill="#0c0c0d" />
+              <circle cx="97" cy="26" r="0.9" fill="#fff" />
+            </g>
+            <circle cx="116" cy="29" r="3.6" fill="#0c0c0d" />
+            <path
+              d="M102 39 Q108 43 115 39"
+              stroke="#0c0c0d"
+              stroke-width="1.4"
+              fill="none"
+              stroke-linecap="round"
+            />
+
+            <!-- Corbatín -->
+            <path
+              d="M77 47 L64 40 V54 Z"
+              fill="#0c0c0d"
+              stroke="#d8d3c7"
+              stroke-width="1"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M77 47 L90 40 V54 Z"
+              fill="#0c0c0d"
+              stroke="#d8d3c7"
+              stroke-width="1"
+              stroke-linejoin="round"
+            />
+            <rect x="74" y="44" width="6" height="6" rx="1.5" fill="#d8d3c7" />
+          </svg>
+        </span>
+      </button>
+
+      <!-- Nombre y botón para dejar que pasee -->
+      <div class="k-foot">
+        <span class="k-name">Kaiser</span>
+        <button
+          type="button"
+          class="k-roam"
+          id="kRoam"
+          aria-pressed="true"
+          aria-label="Dejar que Kaiser pasee por la página"
+          title="Kaiser pasea por la página"
+        >
+          🐾
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ VISOR DE IMÁGENES (galería) ============ -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Imagen ampliada"
+      hidden
+    >
+      <button class="lb-close" id="lbClose" type="button" aria-label="Cerrar">
+        &times;
+      </button>
+      <figure>
+        <img id="lbImg" alt="" />
+        <figcaption id="lbCap"></figcaption>
+      </figure>
+    </div>
+
+    <!-- Funcionalidad -->
+    <script src="script.js"></script>
+  </body>
+</html>
